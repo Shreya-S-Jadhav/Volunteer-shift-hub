@@ -1,0 +1,139 @@
+{
+  "info": {
+    "name": "Volunteer Shift Hub API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Organizer Profiles",
+      "item": [
+        {
+          "name": "Create Organizer Profile",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"River Cleanup Collective\",\n  \"email\": \"river-team@example.test\",\n  \"mission\": \"Organizes riverside cleanups\",\n  \"causes\": [\"environment\"]\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/profiles", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles"]}
+          }
+        },
+        {
+          "name": "List Organizer Profiles",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/profiles", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles"]}
+          }
+        },
+        {
+          "name": "Get Organizer Profile by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/profiles/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "1"]}
+          }
+        },
+        {
+          "name": "Replace Organizer Profile (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"River Cleanup Collective\",\n  \"email\": \"river-team@example.test\",\n  \"mission\": \"Organizes community riverside cleanups\",\n  \"causes\": [\"environment\", \"community\"]\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/profiles/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "1"]}
+          }
+        },
+        {
+          "name": "Patch Organizer Profile (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"mission\": \"Organizes weekly riverside cleanups\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/profiles/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "1"]}
+          }
+        },
+        {
+          "name": "Search Organizer Profiles by Tag",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/profiles/search?tag=EnViRoNmEnT", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "search"], "query": [{"key": "tag", "value": "EnViRoNmEnT"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Volunteer Shifts",
+      "item": [
+        {
+          "name": "Create Volunteer Shift",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Riverside sorting shift\",\n  \"description\": \"Saturday 09:00 at the east entrance\",\n  \"tags\": [\"cleanup\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/listings", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings"]}
+          }
+        },
+        {
+          "name": "List Volunteer Shifts",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings"]}
+          }
+        },
+        {
+          "name": "Get Volunteer Shift by ID",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "1"]}
+          }
+        },
+        {
+          "name": "Replace Volunteer Shift (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Riverside sorting shift\",\n  \"description\": \"Saturday 09:00 at the east entrance (gloves provided)\",\n  \"tags\": [\"cleanup\", \"outdoors\"],\n  \"ownerId\": 1\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/listings/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "1"]}
+          }
+        },
+        {
+          "name": "Patch Volunteer Shift (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Saturday 09:30 at the east entrance\"\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/listings/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "1"]}
+          }
+        },
+        {
+          "name": "Search Volunteer Shifts by Tag",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings/search?tag=ClEaNuP", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "search"], "query": [{"key": "tag", "value": "ClEaNuP"}]}
+          }
+        },
+        {
+          "name": "Find Volunteer Shifts by Owner",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings/by-owner/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "by-owner", "1"]}
+          }
+        }
+      ]
+    }
+  ]
+}
