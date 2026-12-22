@@ -1,4 +1,4 @@
-﻿# Volunteer Shift Hub
+# Volunteer Shift Hub
 
 Spring Boot REST API for managing organizer profiles and volunteer shift listings, persisted with Spring Data JPA and an H2 file-based relational database.
 
