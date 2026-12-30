@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Volunteer Shift Hub API",
+    "name": "Volunteer Shift Hub API (Lab 03)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -20,10 +20,10 @@
           }
         },
         {
-          "name": "List Organizer Profiles",
+          "name": "List Organizer Profiles (Paginated)",
           "request": {
             "method": "GET",
-            "url": {"raw": "http://localhost:8080/api/profiles", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles"]}
+            "url": {"raw": "http://localhost:8080/api/profiles?page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
           }
         },
         {
@@ -58,10 +58,10 @@
           }
         },
         {
-          "name": "Search Organizer Profiles by Tag",
+          "name": "Search Organizer Profiles by Tag (Paginated)",
           "request": {
             "method": "GET",
-            "url": {"raw": "http://localhost:8080/api/profiles/search?tag=EnViRoNmEnT", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "search"], "query": [{"key": "tag", "value": "EnViRoNmEnT"}]}
+            "url": {"raw": "http://localhost:8080/api/profiles/search?tag=EnViRoNmEnT&page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles", "search"], "query": [{"key": "tag", "value": "EnViRoNmEnT"}, {"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
           }
         }
       ]
@@ -82,10 +82,10 @@
           }
         },
         {
-          "name": "List Volunteer Shifts",
+          "name": "List Volunteer Shifts (Paginated)",
           "request": {
             "method": "GET",
-            "url": {"raw": "http://localhost:8080/api/listings", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings"]}
+            "url": {"raw": "http://localhost:8080/api/listings?page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
           }
         },
         {
@@ -120,17 +120,48 @@
           }
         },
         {
-          "name": "Search Volunteer Shifts by Tag",
+          "name": "Search Volunteer Shifts by Tag (Paginated)",
           "request": {
             "method": "GET",
-            "url": {"raw": "http://localhost:8080/api/listings/search?tag=ClEaNuP", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "search"], "query": [{"key": "tag", "value": "ClEaNuP"}]}
+            "url": {"raw": "http://localhost:8080/api/listings/search?tag=cleanup&page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "search"], "query": [{"key": "tag", "value": "cleanup"}, {"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
           }
         },
         {
-          "name": "Find Volunteer Shifts by Owner",
+          "name": "Find Volunteer Shifts by Owner (Paginated)",
           "request": {
             "method": "GET",
-            "url": {"raw": "http://localhost:8080/api/listings/by-owner/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "by-owner", "1"]}
+            "url": {"raw": "http://localhost:8080/api/listings/by-owner/1?page=0&size=10", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "by-owner", "1"], "query": [{"key": "page", "value": "0"}, {"key": "size", "value": "10"}]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Validation & Error Cases",
+      "item": [
+        {
+          "name": "Invalid Profile Create (400)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"A\",\n  \"email\": \"not-an-email\",\n  \"mission\": \"Hi\",\n  \"causes\": []\n}"
+            },
+            "url": {"raw": "http://localhost:8080/api/profiles", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "profiles"]}
+          }
+        },
+        {
+          "name": "Invalid Page Size (400)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings?page=-1&size=101", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings"], "query": [{"key": "page", "value": "-1"}, {"key": "size", "value": "101"}]}
+          }
+        },
+        {
+          "name": "Unknown Owner (404)",
+          "request": {
+            "method": "GET",
+            "url": {"raw": "http://localhost:8080/api/listings/by-owner/99999", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "listings", "by-owner", "99999"]}
           }
         }
       ]
